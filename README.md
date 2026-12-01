@@ -7459,7 +7459,24 @@ Tags: `#comandos-avulsos` `#misc` `Coammandos aleatorios`
 	SELECT name FROM sys.tables; | echo "LISTA O NOME DAS TABELAS"
 	SELECT TOP 0 * FROM your_table_name; | echo "LISTA AS COLUNAS DA TABELA MENCIONADA"
 	
+	## Exemplos de Regras UFW
+	Liberar SSH:** `sudo ufw allow 22/tcp`
+	Liberar HTTP e HTTPS:** `sudo ufw allow 80,443/tcp`
+	Liberar MySQL para um IP específico:** `sudo ufw allow from 192.168.1.50 to any port 3306 proto tcp`
+	Bloquear um IP específico:** `sudo ufw deny from 203.0.113.15`
+	Para um IP específico:** `sudo ufw allow from 192.168.1.50 to any port 8080 proto tcp`
+	Para uma rede inteira (CIDR):** `sudo ufw allow from 192.168.1.0/24 to any port 8080 proto tcp`
+
 	
+	## Exemplos de Regras iptables
+	Liberar SSH:** `sudo iptables -A INPUT -p tcp --dport 22 -j ACCEPT`
+	Liberar HTTP e HTTPS:** `sudo iptables -A INPUT -p tcp -m multiport --dports 80,443 -j ACCEPT`
+	Liberar MySQL para um IP específico:** `sudo iptables -A INPUT -s 192.168.1.50 -p tcp --dport 3306 -j ACCEPT`
+	Bloquear um IP específico:** `sudo iptables -A INPUT -s 203.0.113.15 -j DROP`
+	Para um IP específico:** `sudo iptables -A INPUT -s 192.168.1.50 -p tcp --dport 8080 -j ACCEPT`
+	Para uma rede inteira (CIDR):** `sudo iptables -A INPUT -s 192.168.1.0/24 -p tcp --dport 8080 -j ACCEPT`
+
+
 
 ### FORMAS DE ESCAPAR DO DOCKER | SAIR DO DOCKER PRO HOSPEDEIRO | CONTAINER SCAPE | DOCKER SCAPE
 Formas de conseguir sair do docker ao comprometer uma maquina através da WEB [Mais técnicas](https://exploitnotes.org/exploit/container/docker/docker-escape#investigation)
